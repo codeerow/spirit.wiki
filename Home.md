@@ -1,1 +1,1 @@
-See Cook book
+Welcome to wiki!
