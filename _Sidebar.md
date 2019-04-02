@@ -14,4 +14,4 @@
     * Custom UI Provider/ UI Configuration
 
 ### Cook book
-* MVVM relationship, Interact with business logic, Handling ViewState
+* MVVM relationship, Interact with Business logic, ViewState handling
