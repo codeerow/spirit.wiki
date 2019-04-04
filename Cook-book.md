@@ -80,3 +80,28 @@ class FetchViewModel ...
     }
 ...
 ```
+4. Handles view state on the view. You can observe the whole view state by overriding render or grannualy observe state for use cases:
+```
+class FetchFragment ...
+
+// Observe use case state for animate something. (e.g. button for fetching string)
+        viewModel.fetchStringUseCase.state
+            doOnNext(::renderFetchingString)
+            subscribeByView()
+    }
+
+    override fun render(viewState: State) {
+        when(viewState) {
+            is New -> renderInitialView()
+            is Success -> renderSuccessView()
+            is Processing -> renderProcessingView()
+            is Failure -> renderFailureView(viewState.failures)
+        }
+    }
+    
+    // fun renderInitialView()
+    // fun renderFetchingString() 
+    // ...
+}
+
+```
