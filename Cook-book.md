@@ -8,10 +8,10 @@ Okay, this is what we need for this essential recipe:
 1. Model is our business logic. We should make an use case for interacting with it:
 ```
 /* Use case for fetching string from network/database/... */
-class FetchStringUseCase(private val api: MyAPI //imageine some API) : UseCase() {
+class FetchStringUseCase(private val api: StringAPI //imagine such weird API) : UseCase() {
 
-    fun execute(request: FetchRequest) : Single<String> {
-        return api.fetchData(request)
+    fun execute(request: FetchStringRequest) : Single<String> {
+        return api.fetch(request)
 }
 ```
 2. Create ViewModel and provide your just created use case:
