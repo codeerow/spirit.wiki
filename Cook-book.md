@@ -1,43 +1,35 @@
-##  MVVM relationship, Interact with Business logic, ViewState handling
+###  MVVM relationship
+1. Okay, this is what we need for this essential recipe:
+* Model
+* ViewModel
+* View
+* Some salt (for your injuries)
+* Dagger (but you can slicing meat with your hand if you want :))
+2. Model is our business logic. We should make an use case for interacting with it:
 ```
-/* Use case for fetching data from network/database/... */
-class FetchUseCase(private val api: MyAPI) {
+/* Use case for fetching string from network/database/... */
+class FetchStringUseCase(private val api: MyAPI //imageine some API) : UseCase() {
 
     fun execute(request: FetchRequest) : Single<String> {
         api.fetchData(request)
-            .doOnSubscribe { state.accept(State.Processing()) }
-            .doOnError { state.accept(State.Failure(failures = listOf(throwable))) }
-            .doOnSuccess { state.accept(State.Processing()) }
-    }
 }
-
-
+```
+3. Create ViewModel and provide your just created use case:
+```
 /* ViewModel for interacting with business logic */
-class AViewModel(private val fetchStringUseCase: FetchUseCase): MvvmViewModel<Unit> {
+class AViewModel @Inject(private val fetchStringUseCase: FetchStringUseCase): MvvmViewModel<Unit> {
 
     val string = MutableLiveData<String>().apply { value = "" }
-
-    init {
-        // Bind ViewModel state with use cases. When there is at least one use case with 
-        // failure state -> ViewModel state is Failure,
-        // if no failures but there is at least one processing use case -> ViewModel state is Processing,
-        // else -> ViewModel state is Success
-        state.bindsWith(fetchStringUseCase.state)
-    }
     
-    fun fetchData() {
-        fetchStringUseCase.execute(FetchRequest())
-            .doOnSuccess(string::postValue)
+    fun fetchData() {     fetchStringUseCase.execute(FetchRequest())          .doOnSuccess(string::postValue)
             .subscribeByViewModel()
     }
 }
-
-
-/* View */
-class AFragment : MvvmFragment<Unit>() {
+```
+4. And the last, add a spicy view(I use BaseFragment here just for injecting viewmodelsFactory through Dagger, you can find it in the samples for Pandora):
+```
+class FetchFragment : BaseMvvmFragment<Unit>() {
     
-    @Inject
-    override lateinit var viewModelFactory: ViewModelProvider.Factory
     override val viewModel by lazy { provideViewModel<AViewModel>() }
 
     
@@ -52,25 +44,7 @@ class AFragment : MvvmFragment<Unit>() {
 
         RxView.clicks(btnFetchData)
                 .subscribeByView { viewModel.fetchData() }
-
-        // Observe use case state for animate something. (e.g. button for fetching string)
-        viewModel.fetchStringUseCase.state
-            doOnNext(::renderFetchingString)
-            subscribeByView()
-    }
-
-    override fun render(viewState: State) {
-        when(viewState) {
-            is New -> renderInitialView()
-            is Success -> renderSuccessView()
-            is Processing -> renderProcessingView()
-            is Failure -> renderFailureView(viewState.failures)
-        }
-    }
-    
-    // fun renderInitialView()
-    // fun renderFetchingString() 
-    // ...
+}
 }
 ```
 
