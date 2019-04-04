@@ -45,7 +45,7 @@ class FetchFragment : BaseMvvmFragment<Unit>() {
 
         RxView.clicks(btnFetchData)
                 .subscribeByView { viewModel.fetchData() }
-}
+    }
 }
 ```
 4. After MVVM created you can add as much salt as you want.
