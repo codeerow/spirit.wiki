@@ -17,7 +17,7 @@ class FetchStringUseCase(private val api: StringAPI //imagine such weird API) : 
 2. Create ViewModel and provide your just created use case:
 ```
 /* ViewModel for interacting with business logic */
-class AViewModel @Inject(private val fetchStringUseCase: FetchStringUseCase): MvvmViewModel<Unit> {
+class FetchViewModel @Inject(private val fetchStringUseCase: FetchStringUseCase): MvvmViewModel<Unit> {
 
     val string = MutableLiveData<String>().apply { value = "" }
     
