@@ -1,4 +1,3 @@
-[](#cook-book)
 ##  MVVM relationship, Interact with Business logic, ViewState handling
 ```
 /* Use case for fetching data from network/database/... */
