@@ -22,7 +22,7 @@ class AViewModel @Inject(private val fetchStringUseCase: FetchStringUseCase): Mv
     val string = MutableLiveData<String>().apply { value = "" }
     
     fun fetchString() {      
-       fetchStringUseCase.execute(FetchRequest())          .doOnSuccess(string::postValue)
+        fetchStringUseCase.execute(FetchRequest())          .doOnSuccess(string::postValue)
             .subscribeByViewModel()
     }
 }
