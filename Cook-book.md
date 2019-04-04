@@ -23,11 +23,11 @@ class AViewModel(private val fetchStringUseCase: FetchUseCase): MvvmViewModel<Un
         // failure state -> ViewModel state is Failure,
         // if no failures but there is at least one processing use case -> ViewModel state is Processing,
         // else -> ViewModel state is Success
-        state.bindsWith(fetchDataUseCase.state)
+        state.bindsWith(fetchStringUseCase.state)
     }
     
     fun fetchData() {
-        fetchUseCase.execute(FetchRequest())
+        fetchStringUseCase.execute(FetchRequest())
             .doOnSuccess(string::postValue)
             .subscribeByViewModel()
     }
@@ -52,6 +52,11 @@ class AFragment : MvvmFragment<Unit>() {
 
         RxView.clicks(btnFetchData)
                 .subscribeByView { viewModel.fetchData() }
+
+        // Observe use case state for animate something. (e.g. button for fetching string)
+        viewModel.fetchStringUseCase.state
+            doOnNext(::renderFetchingString)
+            subscribeByView()
     }
 
     override fun render(viewState: State) {
@@ -63,7 +68,8 @@ class AFragment : MvvmFragment<Unit>() {
         }
     }
     
-    // fun renderInitialView() if needed
+    // fun renderInitialView()
+    // fun renderFetchingString() 
     // ...
 }
 ```
