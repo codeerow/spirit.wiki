@@ -84,6 +84,7 @@ class FetchViewModel ...
 ```
 class FetchFragment ...
 
+override fun onViewCreated(...) {
 // Observe use case states for animate something. (e.g. button for fetching string)
         viewModel.fetchStringUseCase.state
             doOnNext(::renderFetchingString)
