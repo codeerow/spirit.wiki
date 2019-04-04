@@ -4,7 +4,7 @@ Okay, this is what we need for this essential recipe:
 * ViewModel
 * View
 * Some salt (for your injuries)
-* Dagger (but you can slicing meat with your hand if you want :))
+* Dagger (but you can slicing meat with your hand if you like tears and pain)
 1. Model is our business logic. We should make an use case for interacting with it:
 ```
 /* Use case for fetching string from network/database/... */
@@ -47,4 +47,5 @@ class FetchFragment : BaseMvvmFragment<Unit>() {
 }
 }
 ```
+4. After MVVM created you can add as much salt as you want.
 
