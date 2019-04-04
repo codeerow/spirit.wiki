@@ -34,6 +34,7 @@ class AViewModel(private val fetchStringUseCase: FetchUseCase): MvvmViewModel<Un
 }
 
 
+/* View */
 class AFragment : MvvmFragment<Unit>() {
     
     @Inject
