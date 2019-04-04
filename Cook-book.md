@@ -11,7 +11,7 @@ Okay, this is what we need for this essential recipe:
 class FetchStringUseCase(private val api: MyAPI //imageine some API) : UseCase() {
 
     fun execute(request: FetchRequest) : Single<String> {
-        api.fetchData(request)
+        return api.fetchData(request)
 }
 ```
 2. Create ViewModel and provide your just created use case:
