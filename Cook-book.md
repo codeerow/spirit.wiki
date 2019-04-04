@@ -84,7 +84,7 @@ class FetchViewModel ...
 ```
 class FetchFragment ...
 
-// Observe use case state for animate something. (e.g. button for fetching string)
+// Observe use case states for animate something. (e.g. button for fetching string)
         viewModel.fetchStringUseCase.state
             doOnNext(::renderFetchingString)
             subscribeByView()
