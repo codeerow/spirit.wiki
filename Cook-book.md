@@ -50,3 +50,33 @@ class FetchFragment : BaseMvvmFragment<Unit>() {
 ```
 4. After MVVM created you can add as much salt as you want.
 
+
+### Handling ViewState
+First of all setup MVVM from the first recipe. Next we need:
+* Use case state
+* ViewModel state
+* One overriding on view
+1. Smoke a joint or drink some Vodka.
+2. UseCase has its own state out of box. Add some state changing for your use case:
+```
+class FetchStringUseCase(private val api: StringAPI): UseCase() {
+    fun fetchString(request: FetchStringRequest) : Single<String> {
+        return api.fetchString(request)
+    .doOnSubscribe {state.accept(State.Processing()) }}
+    .doOnError { state.accept(State.Failure(listOf(it))) }
+    .doOnSuccess { state.accept(State.Success()) }
+}
+```
+3. Bind use case state with your ViewModel state. Yeah, each ViewModel has state that represents a view state. By the way, states for use case and view model are the same sealed classes with New, Processing, Failure and Success states.
+``` 
+class FetchViewModel ...
+
+    init {
+// When there is at least one use case with 
+        // failure state -> ViewModel state is Failure,
+        // if no failures but there is at least one processing use case -> ViewModel state is Processing,
+        // else -> ViewModel state is Success
+        state.bindsWith(fetchStringUseCase.state)
+    }
+...
+```
