@@ -21,12 +21,13 @@ class AViewModel @Inject(private val fetchStringUseCase: FetchStringUseCase): Mv
 
     val string = MutableLiveData<String>().apply { value = "" }
     
-    fun fetchData() {     fetchStringUseCase.execute(FetchRequest())          .doOnSuccess(string::postValue)
+    fun fetchString() {     
+fetchStringUseCase.execute(FetchRequest())          .doOnSuccess(string::postValue)
             .subscribeByViewModel()
     }
 }
 ```
-3. And the last, add a spicy view(I use BaseFragment here just for injecting viewmodelsFactory through Dagger, you can find it in the samples for Pandora):
+3. And the last, add a view(I use BaseFragment here just for injecting viewmodelsFactory through Dagger, you can find it in the samples for Pandora):
 ```
 class FetchFragment : BaseMvvmFragment<Unit>() {
     
