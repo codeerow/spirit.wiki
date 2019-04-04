@@ -1,11 +1,11 @@
 ###  MVVM relationship
-1. Okay, this is what we need for this essential recipe:
+Okay, this is what we need for this essential recipe:
 * Model
 * ViewModel
 * View
 * Some salt (for your injuries)
 * Dagger (but you can slicing meat with your hand if you want :))
-2. Model is our business logic. We should make an use case for interacting with it:
+1. Model is our business logic. We should make an use case for interacting with it:
 ```
 /* Use case for fetching string from network/database/... */
 class FetchStringUseCase(private val api: MyAPI //imageine some API) : UseCase() {
@@ -14,7 +14,7 @@ class FetchStringUseCase(private val api: MyAPI //imageine some API) : UseCase()
         api.fetchData(request)
 }
 ```
-3. Create ViewModel and provide your just created use case:
+2. Create ViewModel and provide your just created use case:
 ```
 /* ViewModel for interacting with business logic */
 class AViewModel @Inject(private val fetchStringUseCase: FetchStringUseCase): MvvmViewModel<Unit> {
@@ -26,7 +26,7 @@ class AViewModel @Inject(private val fetchStringUseCase: FetchStringUseCase): Mv
     }
 }
 ```
-4. And the last, add a spicy view(I use BaseFragment here just for injecting viewmodelsFactory through Dagger, you can find it in the samples for Pandora):
+3. And the last, add a spicy view(I use BaseFragment here just for injecting viewmodelsFactory through Dagger, you can find it in the samples for Pandora):
 ```
 class FetchFragment : BaseMvvmFragment<Unit>() {
     
