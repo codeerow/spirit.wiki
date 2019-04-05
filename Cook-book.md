@@ -106,3 +106,24 @@ override fun onViewCreated(...) {
 }
 
 ```
+
+
+### Navigation
+## Navigation with AacFragment/Activity
+Pandora have out of box navigation based on Android Architecture Component. But it makes navigation more customizable.
+We need:
+* Navigation graph
+* AacFragment or AacActivity (navigation holder)
+* Some fragments (screens we will navigate through)
+* Some view models for fragments
+And it's all!
+
+1. Create MainActivity and extend it from AacActivity. It means that your activity turns into navigation holder and can handle common navigation command like StartActivity and FinishActivity and special Aac Command:
+* AacGoForward
+* AacGoBackward
+Navigation command might come from ViewModel or be applying from fragment/activity. I use BaseAacActivity for injecting viewmodels factory.
+```
+class MainActivity : BaseAacActivity() {
+    override val settings = AacSettings(start)
+}
+```
