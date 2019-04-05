@@ -62,9 +62,9 @@ First of all setup MVVM from the first recipe. Next we need:
 class FetchStringUseCase(private val api: StringAPI): UseCase() {
     fun fetchString(request: FetchStringRequest) : Single<String> {
         return api.fetchString(request)
-    .doOnSubscribe {state.accept(State.Processing()) }}
-    .doOnError { state.accept(State.Failure(listOf(it))) }
-    .doOnSuccess { state.accept(State.Success()) }
+        .doOnSubscribe {state.accept(State.Processing()) }}
+        .doOnError { state.accept(State.Failure(listOf(it))) }
+        .doOnSuccess { state.accept(State.Success()) }
 }
 ```
 3. Bind use case state with your ViewModel state. Yeah, each ViewModel has state that represents a view state. By the way, states for use case and view model are the same sealed classes with New, Processing, Failure and Success states.
@@ -72,7 +72,7 @@ class FetchStringUseCase(private val api: StringAPI): UseCase() {
 class FetchViewModel ...
 
     init {
-// When there is at least one use case with 
+        // When there is at least one use case with 
         // failure state -> ViewModel state is Failure,
         // if no failures but there is at least one processing use case -> ViewModel state is Processing,
         // else -> ViewModel state is Success
