@@ -3,8 +3,7 @@ Okay, this is what we need for this essential recipe:
 * Model
 * ViewModel
 * View
-* Some salt (for your injuries)
-* Dagger (but you can slicing meat with your hand if you like tears and pain)
+* Dagger/Koin
 1. Model is our business logic. We should make an use case for interacting with it:
 ```
 /* Use case for fetching string from network/database/... */
@@ -27,11 +26,11 @@ class FetchViewModel @Inject(private val fetchStringUseCase: FetchStringUseCase)
     }
 }
 ```
-3. And the last, add a view(I use BaseFragment here just for injecting viewmodelsFactory through Dagger, you can find it in the samples for Pandora):
+3. And the last, add a view:
 ```
-class FetchFragment : BaseMvvmFragment<Unit>() {
+class FetchFragment : MvvmFragment() {
     
-    override val viewModel by lazy { provideViewModel<AViewModel>() }
+    override val viewModel by viewModel<AViewModel>()
 
     
     /* Lifecycle */
